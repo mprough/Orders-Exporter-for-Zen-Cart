@@ -1,5 +1,10 @@
 # Version history
 
+## 3.0.6 - 2026-12-21
+
+- Add Zen Cart 2.0.2, 2.1.1 and 2.2.3 metadata, PHP 8.6 checks and catalog/zc_plugins packaging.
+- Keep existing admin registrations during upgrades and test all four tab-delimited export layouts.
+
 ## 3.0.5 - 2026-10-21
 
 - Advanced the patch version for a new Zen Cart repository upload.

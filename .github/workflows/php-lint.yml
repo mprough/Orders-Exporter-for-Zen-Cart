@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        php: ['8.0', '8.1', '8.2', '8.3', '8.4', '8.5']
+        php: ['8.0', '8.1', '8.2', '8.3', '8.4', '8.5', '8.6']
     steps:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
@@ -26,3 +26,13 @@ jobs:
         run: bash tests/check-package.sh
       - name: Build single-version release archive
         run: python3 tests/build-release.py
+      - name: Verify admin menu and tab-delimited export layouts
+        run: |
+          python3 - <<'PY'
+          import subprocess
+          for mode in ['full','full_open','no_attributes','attributes_only']:
+              header,row = subprocess.check_output(['php','tests/export.php',mode],text=True).splitlines()
+              names,values = header.split('\t'),row.split('\t')
+              assert len(names)==len(values)==(17 if mode=='no_attributes' else 18)
+              assert values[-1]=='ENDOFROW' and values[2]=='42' and values[13]=="'=sample" and values[14]=='Red Duck '
+          PY
