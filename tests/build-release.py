@@ -7,7 +7,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 KEY = 'OrdersExporter'
-VERSION = '3.0.6'
+VERSION = '3.0.7'
 PLUGIN_ID = 560
 PLUGIN = ROOT / 'files' / 'zc_plugins' / KEY / ('v' + VERSION)
 manifest = (PLUGIN / 'manifest.php').read_text()

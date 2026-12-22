@@ -1,17 +1,23 @@
 <?php
 define('IS_ADMIN_FLAG',true);
-define('PLUGIN_ORDERS_EXPORTER_VERSION','3.0.6');
+define('PLUGIN_ORDERS_EXPORTER_VERSION','3.0.7');
 foreach (['TABLE_ORDERS','TABLE_ORDERS_STATUS','TABLE_ORDERS_PRODUCTS','TABLE_ORDERS_PRODUCTS_ATTRIBUTES'] as $name) define($name,$name);
-$root=dirname(__DIR__).'/files/zc_plugins/OrdersExporter/v3.0.6/admin';
+$root=dirname(__DIR__).'/files/zc_plugins/OrdersExporter/v3.0.7/admin';
 $pages=[];
 function zen_page_key_exists($key){return isset($GLOBALS['pages'][$key]);}
 function zen_register_admin_page($key,...$args){$GLOBALS['pages'][$key]=$args;}
 require $root.'/includes/functions/extra_functions/orders_exporter_menu.php';
+class base {}
+require $root.'/includes/classes/observers/auto.orders_exporter_admin.php';
+new zcObserverOrdersExporterAdmin();
 if (($pages['ordersExporter'][3]??'')!=='tools') throw new Exception('Missing Tools entry');
 $db=new class {
     public bool $EOF=false;
     public array $fields=['exporter_product_id'=>1,'exporter_attribute_id'=>0,'v_orders_id'=>42,'v_products_model'=>'=sample','v_products_name'=>"Red\tDuck\n"];
-    public function Execute($sql){return $this;}
+    public function Execute($sql){
+        if (str_contains($sql,'AS last_id')) return (object)['fields'=>['last_id'=>1]];
+        return $this;
+    }
     public function MoveNext(){$this->EOF=true;}
 };
 $_GET['export']=$argv[1];

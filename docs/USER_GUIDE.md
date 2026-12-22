@@ -82,22 +82,22 @@ Carriage returns, line breaks, and tabs inside values are replaced with spaces s
 
 ### The menu item is missing
 
-- Confirm that v3.0.6 shows as installed under **Modules > Plugin Manager**.
-- Confirm that `admin/includes/extra_datafiles/orders_exporter.php`, `admin/includes/functions/extra_functions/orders_exporter_menu.php`, and `admin/includes/languages/english/extra_definitions/lang.orders_exporter_menu.php` exist inside v3.0.6.
-- Open any Admin page once so the runtime bootstrap can repair an absent page registration.
+- Confirm that v3.0.7 shows as installed under **Modules > Plugin Manager**.
+- Confirm that `admin/includes/classes/observers/auto.orders_exporter_admin.php`, `admin/includes/extra_datafiles/orders_exporter.php`, `admin/includes/functions/extra_functions/orders_exporter_menu.php`, and `admin/includes/languages/english/extra_definitions/lang.orders_exporter_menu.php` exist inside v3.0.7.
+- Open any Admin page once so the admin observer can repair an absent page registration.
 - Confirm that the admin profile can access `ordersExporter` under **Admin Access Management**.
 - If a runtime file is missing, replace the incomplete plugin directory and run the Plugin Manager upgrade. Refreshing the browser cannot replace a missing PHP file.
 
 ### The export stops before finishing
 
-- Reduce **Export query batch size** to 250 or 100.
+- For a memory limit, try a batch size of 250 or 100. For timeouts, check the server logs first. Smaller batches require more queries.
 - Check the store's `logs` directory for a new Zen Cart debug log.
 - Check the web server and PHP error logs for execution-time, proxy-timeout, or connection errors.
 - Very large downloads can still be limited by the hosting provider, reverse proxy, or browser connection even though PHP memory use is controlled.
 
 ### A status name is blank or missing
 
-Confirm that the order status has a name in the language currently selected in Admin.
+The order is included with a blank status label. Confirm that the order status has a name in the language currently selected in Admin.
 
 ### “Except Delivered” includes or excludes the wrong orders
 

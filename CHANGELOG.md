@@ -1,5 +1,12 @@
 # Version history
 
+## 3.0.7 - 2026-12-22
+
+- Speed up both full exports and the attributes-only export by matching both order and product-line IDs and limiting the rows sorted per batch.
+- Restore a missing Tools entry when Admin loads and supply English labels when a translation is missing.
+- Retain orders with unnamed statuses and leave the status name blank.
+- Preserve existing profile permissions on upgrade and remove plugin permissions on uninstall.
+
 ## 3.0.6 - 2026-12-21
 
 - Add Zen Cart 2.0.2, 2.1.1 and 2.2.3 metadata, PHP 8.6 checks and catalog/zc_plugins packaging.
