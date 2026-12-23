@@ -1,15 +1,18 @@
 <?php
+$releaseVersion = require __DIR__ . '/release.php';
 define('IS_ADMIN_FLAG',true);
-define('PLUGIN_ORDERS_EXPORTER_VERSION','3.0.7');
+define('PLUGIN_ORDERS_EXPORTER_VERSION',$releaseVersion);
 foreach (['TABLE_ORDERS','TABLE_ORDERS_STATUS','TABLE_ORDERS_PRODUCTS','TABLE_ORDERS_PRODUCTS_ATTRIBUTES'] as $name) define($name,$name);
-$root=dirname(__DIR__).'/files/zc_plugins/OrdersExporter/v3.0.7/admin';
+$root=dirname(__DIR__).'/files/zc_plugins/OrdersExporter/v' . $releaseVersion . '/admin';
 $pages=[];
 function zen_page_key_exists($key){return isset($GLOBALS['pages'][$key]);}
 function zen_register_admin_page($key,...$args){$GLOBALS['pages'][$key]=$args;}
 require $root.'/includes/functions/extra_functions/orders_exporter_menu.php';
 class base {}
 require $root.'/includes/classes/observers/auto.orders_exporter_admin.php';
+define('BOX_TOOLS_ORDERS_EXPORTER', 'Export translated');
 new zcObserverOrdersExporterAdmin();
+if (BOX_TOOLS_ORDERS_EXPORTER !== 'Export translated' || BOX_CONFIGURATION_ORDERS_EXPORTER !== 'Orders Exporter') throw new Exception('Menu translation or fallback lost');
 if (($pages['ordersExporter'][3]??'')!=='tools') throw new Exception('Missing Tools entry');
 $db=new class {
     public bool $EOF=false;

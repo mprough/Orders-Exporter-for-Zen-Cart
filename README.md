@@ -1,12 +1,12 @@
 # Orders Exporter for Zen Cart
 
-**Download the install ZIP:** [Orders-Exporter-v3.0.7.zip](./dist/Orders-Exporter-v3.0.7.zip?raw=true). Extract the ZIP and merge the contents of `catalog/` into your store root. Use Plugin Manager to install or upgrade. Do not uninstall first.
+**Download the install ZIP:** [Orders-Exporter-v3.0.8.zip](https://github.com/mprough/Orders-Exporter-for-Zen-Cart/raw/refs/heads/main/dist/Orders-Exporter-v3.0.8.zip). Extract the ZIP and merge the contents of `catalog/` into your store root. Use Plugin Manager to install or upgrade. Do not uninstall first.
 
 Includes Zen Cart 2.0.2, 2.1.1 and 2.2.3. Use PHP 8.6 only on a compatible Zen Cart release.
 
 Orders Exporter provides a simple way to download order, customer, product, and product-attribute information from Zen Cart as a tab-delimited text file. The exported file can be opened in Excel, LibreOffice Calc, OpenOffice Calc, accounting software, reporting tools, and other applications that accept tab-delimited data.
 
-Version 3.0.7 is a complete modernization of the original Orders Exporter. It is encapsulated for Zen Cart Plugin Manager, makes no core-file edits, and processes large stores in controlled database batches instead of loading the complete export into PHP memory.
+Version 3.0.8 is a complete modernization of the original Orders Exporter. It is encapsulated for Zen Cart Plugin Manager, makes no core-file edits, and processes large stores in controlled database batches instead of loading the complete export into PHP memory.
 
 ## Compatibility
 
@@ -87,7 +87,7 @@ The attributes-only export uses the same columns. The without-attributes export 
 3. Upload the complete `catalog/zc_plugins/OrdersExporter` directory into the store's `zc_plugins` directory.
 4. Sign in to Zen Cart Admin.
 5. Open **Modules > Plugin Manager**.
-6. Find **Orders Exporter v3.0.7** and select **Install**.
+6. Find **Orders Exporter v3.0.8** and select **Install**.
 7. Open **Tools > Orders Exporter** and confirm that the four export choices are displayed.
 
 The installed directory structure begins with:
@@ -98,14 +98,16 @@ zc_plugins/
     ├── v3.0.0/
     ├── v3.0.1/
     ├── v3.0.2/
-    └── v3.0.7/
+    └── v3.0.8/
 ```
 
 Do not rename the `OrdersExporter` or version directories.
 
-### Upgrading from v3.0.0 through v3.0.4
+### Upgrading from v3.0.0 through v3.0.7
 
-1. Upload the complete `v3.0.7` directory beside the earlier version directories.
+If you have v3.0.5, you can upgrade directly to v3.0.8. Keep the installed version in place until Plugin Manager finishes the upgrade.
+
+1. Upload the complete `v3.0.8` directory beside the earlier version directories.
 2. Open **Modules > Plugin Manager** and run the offered Orders Exporter upgrade.
 3. Open any Admin page once, then use **Tools > Orders Exporter**.
 
@@ -113,11 +115,11 @@ Do not manually add another `admin_pages` row. The upgrade preserves existing re
 
 ## Upgrading from version 2.0 or an earlier release
 
-Version 3.0.7 replaces the old loose admin files. It is not installed by copying files directly into the renamed admin directory.
+Version 3.0.8 replaces the old loose admin files. It is not installed by copying files directly into the renamed admin directory.
 
 1. Make a complete backup of the store files and database.
 2. Check the old catalog-side `oexport` directory for saved exports that must be retained securely.
-3. Install v3.0.7 through Plugin Manager using the installation instructions above.
+3. Install v3.0.8 through Plugin Manager using the installation instructions above.
 4. Open **Tools > Orders Exporter** and test a small export.
 5. Remove these obsolete files from the store's renamed admin directory:
 
@@ -131,9 +133,9 @@ includes/languages/english/lang.ordersExport.php
 
 6. After securely retaining or deleting any old export files, remove the catalog-side `oexport` directory.
 
-The previous loose-file release did not create configuration database rows. Version 3.0.7 creates its own configuration group and admin menu registrations during installation.
+The previous loose-file release did not create configuration database rows. Version 3.0.8 creates its own configuration group and admin menu registrations during installation.
 
-The original v2.0 installation document is preserved at [`docs/archive/readme-v2.0.txt`](docs/archive/readme-v2.0.txt) for historical reference. Do not use those archived instructions to install v3.0.7.
+The original v2.0 installation document is preserved at [`docs/archive/readme-v2.0.txt`](docs/archive/readme-v2.0.txt) for historical reference. Do not use those archived instructions to install v3.0.8.
 
 ## Configuration
 
@@ -173,7 +175,7 @@ Open the file as tab-delimited text in the application of your choice. Every row
 
 The original exporter executed one unbounded joined query and appended every result to one PHP string. On a large store, the complete result had to fit in database and PHP resources at the same time.
 
-Version 3.0.7 changes both parts of that process:
+Version 3.0.8 changes both parts of that process:
 
 1. The database returns only the configured number of rows in each query.
 2. Each completed row is written directly to the authenticated browser download.
@@ -186,7 +188,7 @@ This greatly reduces peak PHP memory use and prevents one export query from atte
 
 Order exports can contain names, addresses, telephone numbers, email addresses, product details, and order totals. Store exported files only where authorized staff can access them and delete them when they are no longer required.
 
-Version 3.0.7 improves export safety:
+Version 3.0.8 improves export safety:
 
 - The export requires an authenticated Zen Cart admin session and admin-page permission.
 - The plugin no longer saves unencrypted order data beneath the public catalog directory.
@@ -195,7 +197,7 @@ Version 3.0.7 improves export safety:
 - Export types are restricted to the four supported choices.
 - SQL continuation values and batch limits are generated as integers by the plugin.
 
-The former **Save Orders on server** feature was intentionally retired because it placed order data in a catalog-side directory. Version 3.0.7 only provides direct admin downloads.
+The former **Save Orders on server** feature was intentionally retired because it placed order data in a catalog-side directory. Version 3.0.8 only provides direct admin downloads.
 
 ## Database changes
 
@@ -221,8 +223,8 @@ Uninstall removes the Orders Exporter configuration values, configuration group,
 
 ### The Orders Exporter menu item is missing
 
-- Confirm that v3.0.7 is installed under **Modules > Plugin Manager**.
-- Confirm these v3.0.7 files exist: `admin/includes/classes/observers/auto.orders_exporter_admin.php`, `admin/includes/extra_datafiles/orders_exporter.php`, `admin/includes/functions/extra_functions/orders_exporter_menu.php`, and `admin/includes/languages/english/extra_definitions/lang.orders_exporter_menu.php`.
+- Confirm that v3.0.8 is installed under **Modules > Plugin Manager**.
+- Confirm these v3.0.8 files exist: `admin/includes/classes/observers/auto.orders_exporter_admin.php`, `admin/includes/extra_datafiles/orders_exporter.php`, `admin/includes/functions/extra_functions/orders_exporter_menu.php`, and `admin/includes/languages/english/lang.orders_exporter_menu.php`.
 - Open any Admin page once. The admin observer repairs a missing `ordersExporter` registration when the plugin configuration is present.
 - Confirm that the current admin profile has permission to use `ordersExporter` under **Admin Access Management**.
 - If a runtime file is missing, replace the incomplete plugin directory and run the Plugin Manager upgrade. A browser refresh cannot replace missing PHP definitions.
@@ -282,6 +284,12 @@ Orders Exporter is maintained by PRO-Webs.net. The export design was based on Ea
 
 ## Version history
 
+### 3.0.8 - 2026-12-23
+
+- Respect translated Tools and Configuration labels and supply English only for missing labels.
+- Correct the release history, upgrade instructions and download link.
+- Remove the unused version constant and reuse the installer version for configuration.
+
 ### 3.0.7 - 2026-12-22
 
 - Speed up both full exports and the attributes-only export by matching both order and product-line IDs and limiting the rows sorted per batch.
@@ -289,12 +297,18 @@ Orders Exporter is maintained by PRO-Webs.net. The export design was based on Ea
 - Retain orders with unnamed statuses and leave the status name blank.
 - Preserve existing profile permissions on upgrade and remove plugin permissions on uninstall.
 
-### 3.0.6 - October 21, 2026
+### 3.0.6 - 2026-12-21
+
+- Add Zen Cart 2.0.2, 2.1.1 and 2.2.3 metadata, PHP 8.6 checks and catalog/zc_plugins packaging.
+- Keep existing admin registrations during upgrades and test all four tab-delimited export layouts.
+
+### 3.0.5 - 2026-10-21
 
 - Advanced the patch version for a new Zen Cart repository upload.
 - Retained the duplicate filename constant fix from 3.0.4.
-- Packaged one current version and one manifest with plugin ID 560.
-- Export behavior and file formats are unchanged.
+- Added release validation for plugin ID 560 and the current manifest version.
+- Built the distribution with one current version directory and one manifest.
+- Export behavior and output formats are unchanged.
 
 ### 3.0.4 - September 15, 2026
 

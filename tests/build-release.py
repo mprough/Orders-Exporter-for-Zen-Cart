@@ -7,7 +7,8 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 KEY = 'OrdersExporter'
-VERSION = '3.0.7'
+history = (ROOT / 'CHANGELOG.md').read_text()
+VERSION = re.search(r'^## (\d+\.\d+\.\d+) - ', history, re.M)[1]
 PLUGIN_ID = 560
 PLUGIN = ROOT / 'files' / 'zc_plugins' / KEY / ('v' + VERSION)
 manifest = (PLUGIN / 'manifest.php').read_text()
@@ -21,6 +22,17 @@ if "public string $version = '" + VERSION + "'" not in installer:
 
 target = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'dist' / ('Orders-Exporter-v' + VERSION + '.zip')
 target.parent.mkdir(parents=True, exist_ok=True)
+readme = (ROOT / 'README.md').read_text()
+for heading in re.findall(r'^## (.*)$', history, re.M)[:4]:
+    if '### ' + heading not in readme:
+        raise SystemExit('README history differs from CHANGELOG: ' + heading)
+download = 'https://github.com/mprough/Orders-Exporter-for-Zen-Cart/raw/refs/heads/main/dist/Orders-Exporter-v' + VERSION + '.zip'
+if download not in readme:
+    raise SystemExit('README needs an absolute link to the current release ZIP')
+previous = re.findall(r'^## ([0-9.]+) - ', history, re.M)[1]
+for guide in [readme, (ROOT / 'docs/INSTALLATION.md').read_text()]:
+    if 'through v' + previous not in guide:
+        raise SystemExit('Upgrade steps must include the previous version')
 paths = list(PLUGIN.rglob('*')) + list((ROOT / 'docs').rglob('*'))
 paths += [ROOT / n for n in ['README.md', 'CHANGELOG.md', 'LICENSE', 'NOTICE.md', 'SECURITY.md']]
 with zipfile.ZipFile(target, 'w', zipfile.ZIP_DEFLATED) as archive:

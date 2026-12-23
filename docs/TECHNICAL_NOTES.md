@@ -2,19 +2,19 @@
 
 ## Package design
 
-Orders Exporter v3.0.7 is an encapsulated Zen Cart Plugin Manager package. Its executable and language files remain inside:
+Orders Exporter v3.0.8 is an encapsulated Zen Cart Plugin Manager package. Its executable and language files remain inside:
 
 ```text
-catalog/zc_plugins/OrdersExporter/v3.0.7/
+catalog/zc_plugins/OrdersExporter/v3.0.8/
 ```
 
-The scripted installer registers the Tools menu page, creates the configuration group, and installs the batch-size setting. The admin `extra_datafiles` file defines the route during bootstrap, while the `extra_functions` bootstrap supplies route and menu constants. The admin observer repairs a missing Tools registration after settings load. No Zen Cart core file is replaced.
+The scripted installer registers the Tools menu page, creates the configuration group, and installs the batch-size setting. The admin `extra_datafiles` file defines the route during bootstrap, while the `extra_functions` bootstrap provides a route fallback. Once admin language files have loaded, the observer supplies missing menu labels from the English language file. The admin observer repairs a missing Tools registration after settings load. No Zen Cart core file is replaced.
 
 ## Export processing
 
 Earlier releases executed one unbounded joined query and appended every row to one PHP string before sending or saving the file. On a large store, that design increased database load and PHP memory usage in proportion to the complete export.
 
-Version 3.0.7 uses two controls:
+Version 3.0.8 uses two controls:
 
 1. Keyset pagination retrieves a bounded batch after the last processed ordered-product and attribute IDs.
 2. Streaming writes each completed row directly to the HTTP response.
@@ -47,7 +47,7 @@ Every encapsulated plugin page must be checked as one complete integration:
 
 1. The installer registers the `admin_pages` row with the intended page key, language key, filename constant, menu key, and visibility.
 2. An admin `extra_datafiles` file defines the filename constant before menu construction.
-3. An admin-language `extra_definitions` file provides every menu-caption key.
+3. The observer fills missing menu captions from the English defaults after language loading. The defaults stay outside the auto-loaded extra_definitions directory so store translations take precedence.
 4. The admin observer repairs a missing Tools entry while the plugin is enabled and its installed-version setting exists.
 5. The registered route resolves to an existing admin page file.
 6. Upgrade preserves existing page keys and permissions. Uninstall removes both registrations and their profile assignments.
@@ -56,7 +56,7 @@ Every encapsulated plugin page must be checked as one complete integration:
 
 ## Data handling
 
-The export is available only through the authenticated Zen Cart admin page. Version 3.0.7 does not create server-side export files and does not require a writable catalog directory.
+The export is available only through the authenticated Zen Cart admin page. Version 3.0.8 does not create server-side export files and does not require a writable catalog directory.
 
 Values are flattened to one line and one tab-delimited cell. Formula-like prefixes are neutralized before output.
 

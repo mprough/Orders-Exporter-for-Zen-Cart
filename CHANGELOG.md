@@ -1,5 +1,11 @@
 # Version history
 
+## 3.0.8 - 2026-12-23
+
+- Respect translated Tools and Configuration labels and supply English only for missing labels.
+- Correct the release history, upgrade instructions and download link.
+- Remove the unused version constant and reuse the installer version for configuration.
+
 ## 3.0.7 - 2026-12-22
 
 - Speed up both full exports and the attributes-only export by matching both order and product-line IDs and limiting the rows sorted per batch.
