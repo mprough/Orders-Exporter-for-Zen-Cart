@@ -29,5 +29,6 @@ grep -q "zen_page_key_exists('ordersExporter')" "$plugin/admin/includes/classes/
 grep -q "'BOX_TOOLS_ORDERS_EXPORTER' => 'Orders Exporter'" "$plugin/admin/includes/languages/english/lang.orders_exporter_menu.php"
 
 php "$root/tests/menu.php"
+php "$root/tests/translations.php"
 php -r 'define("IS_ADMIN_FLAG", true); $m = require $argv[1]; if ($m["pluginId"] !== 560 || $m["pluginVersion"] !== "v" . $argv[2]) { fwrite(STDERR, "Manifest ID or version mismatch\n"); exit(1); }' "$plugin/manifest.php" "$version"
 echo 'Package checks passed.'

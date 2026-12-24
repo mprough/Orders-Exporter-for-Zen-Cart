@@ -6,6 +6,8 @@ Sign in to Zen Cart Admin and open **Tools > Orders Exporter**.
 
 Select **Download export** beside the required export choice. The browser downloads a tab-delimited `.txt` file. Open it with Excel, LibreOffice Calc, OpenOffice Calc, or another application that supports tab-delimited data.
 
+In LibreOffice Calc, choose UTF-8, Tab as the only separator, no text delimiter and Text for every column. This preserves leading zeroes, product codes and dates exactly. Leave formula evaluation off. If Excel opens the whole row in one cell, import through Data > From Text/CSV and select Tab and text columns.
+
 The file name includes the export type and creation time, for example:
 
 ```text
@@ -82,8 +84,8 @@ Carriage returns, line breaks, and tabs inside values are replaced with spaces s
 
 ### The menu item is missing
 
-- Confirm that v3.0.8 shows as installed under **Modules > Plugin Manager**.
-- Confirm that `admin/includes/classes/observers/auto.orders_exporter_admin.php`, `admin/includes/extra_datafiles/orders_exporter.php`, `admin/includes/functions/extra_functions/orders_exporter_menu.php`, and `admin/includes/languages/english/lang.orders_exporter_menu.php` exist inside v3.0.8.
+- Confirm that v3.0.9 shows as installed under **Modules > Plugin Manager**.
+- Confirm that `admin/includes/classes/observers/auto.orders_exporter_admin.php`, `admin/includes/extra_datafiles/orders_exporter.php`, `admin/includes/functions/extra_functions/orders_exporter_menu.php`, and `admin/includes/languages/english/lang.orders_exporter_menu.php` exist inside v3.0.9.
 - Open any Admin page once so the admin observer can repair an absent page registration.
 - Confirm that the admin profile can access `ordersExporter` under **Admin Access Management**.
 - If a runtime file is missing, replace the incomplete plugin directory and run the Plugin Manager upgrade. Refreshing the browser cannot replace a missing PHP file.

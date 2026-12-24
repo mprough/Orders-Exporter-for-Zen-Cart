@@ -1,5 +1,12 @@
 # Version history
 
+## 3.0.9 - 2026-12-24
+
+- Keep admin translations in a shared OrdersExporter language folder across upgrades.
+- Read the displayed version from the active plugin manifest, independent of translated files.
+- Wrap long translated download labels on small screens.
+- Retire the matching v2.0 Tools entry after its loose files are removed.
+
 ## 3.0.8 - 2026-12-23
 
 - Respect translated Tools and Configuration labels and supply English only for missing labels.

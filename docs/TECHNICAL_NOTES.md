@@ -2,19 +2,19 @@
 
 ## Package design
 
-Orders Exporter v3.0.8 is an encapsulated Zen Cart Plugin Manager package. Its executable and language files remain inside:
+Orders Exporter v3.0.9 is an encapsulated Zen Cart Plugin Manager package. Its executable and language files remain inside:
 
 ```text
-catalog/zc_plugins/OrdersExporter/v3.0.8/
+catalog/zc_plugins/OrdersExporter/v3.0.9/
 ```
 
-The scripted installer registers the Tools menu page, creates the configuration group, and installs the batch-size setting. The admin `extra_datafiles` file defines the route during bootstrap, while the `extra_functions` bootstrap provides a route fallback. Once admin language files have loaded, the observer supplies missing menu labels from the English language file. The admin observer repairs a missing Tools registration after settings load. No Zen Cart core file is replaced.
+The scripted installer registers the Tools menu page, creates the configuration group, and installs the batch-size setting. The admin `extra_datafiles` file defines the route during bootstrap, while the `extra_functions` bootstrap provides a route fallback. The observer fills missing menu labels from shared translations under zc_plugins/OrdersExporter/languages and then from English. The admin observer repairs a missing Tools registration after settings load. No Zen Cart core file is replaced.
 
 ## Export processing
 
 Earlier releases executed one unbounded joined query and appended every row to one PHP string before sending or saving the file. On a large store, that design increased database load and PHP memory usage in proportion to the complete export.
 
-Version 3.0.8 uses two controls:
+Version 3.0.9 uses two controls:
 
 1. Keyset pagination retrieves a bounded batch after the last processed ordered-product and attribute IDs.
 2. Streaming writes each completed row directly to the HTTP response.
@@ -56,7 +56,7 @@ Every encapsulated plugin page must be checked as one complete integration:
 
 ## Data handling
 
-The export is available only through the authenticated Zen Cart admin page. Version 3.0.8 does not create server-side export files and does not require a writable catalog directory.
+The export is available only through the authenticated Zen Cart admin page. Version 3.0.9 does not create server-side export files and does not require a writable catalog directory.
 
 Values are flattened to one line and one tab-delimited cell. Formula-like prefixes are neutralized before output.
 

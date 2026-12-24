@@ -16,7 +16,6 @@ if (BOX_CONFIGURATION_ORDERS_EXPORTER !== 'Configuration traduite' || BOX_TOOLS_
     throw new RuntimeException('Missing translation or English fallback');
 }
 $english = require $admin . '/includes/languages/english/lang.orders_exporter.php';
-$manifest = require dirname($admin) . '/manifest.php';
-if ($english['TEXT_VERSION'] !== 'Version ' . substr($manifest['pluginVersion'], 1)) {
-    throw new RuntimeException('Version display differs from manifest');
+if ($english['TEXT_ORDERS_EXPORTER_VERSION_LABEL'] !== 'Version' || isset($english['TEXT_VERSION'])) {
+    throw new RuntimeException('Version number must stay outside translation files');
 }
